@@ -1,48 +1,48 @@
 I receive many questions about how to access and manipulate the issue data, so I created standalone page, when I will answer to these questions.
 If you want to ask your question, please register and click 'Add a comment' below on this page.
 
-h2. How I can access and manipulate issue properties?
+## How I can access and manipulate issue properties?
 
 You can directly access next issue properties:
 
-* <code>[RW]</code> *tracker_id*
-* <code>[RW]</code> *tracker* -- Tracker object
-* <code>[RW]</code> *project_id*
-* <code>[RW]</code> *project* -- Project object
-* <code>[RW]</code> *assigned_to_id*
-* <code>[RW]</code> *assigned_to* -- Principal object
-* <code>[RW]</code> *subject*
-* <code>[RW]</code> *description*
-* <code>[RW]</code> *due_date*
-* <code>[RW]</code> *category_id*
-* <code>[RW]</code> *category* -- IssueCategory object
-* <code>[RW]</code> *status_id*
-* <code>[RW]</code> *status* -- IssueStatus object
-* <code>[RW]</code> *priority_id*
-* <code>[RW]</code> *priority* -- IssuePriority object
-* <code>[RW]</code> *fixed_version_id*
-* <code>[RW]</code> *fixed_version* -- Version object
-* <code>[RW]</code> *author_id*
-* <code>[RW]</code> *author* -- User object
-* <code>[RW]</code> *created_on*
-* <code>[R ]</code> *updated_on*
-* <code>[RW]</code> *start_date*
-* <code>[RW]</code> *done_ratio*
-* <code>[RW]</code> *estimated_hours*
-* <code>[R ]</code> *parent* -- Issue object
-* <code>[RW]</code> *parent_issue_id*
-* <code>[RW]</code> *is_private*
+* `[RW]` **tracker_id**
+* `[RW]` *tracker* -- Tracker object
+* `[RW]` *project_id*
+* `[RW]` *project* -- Project object
+* `[RW]` *assigned_to_id*
+* `[RW]` *assigned_to* -- Principal object
+* `[RW]` *subject*
+* `[RW]` *description*
+* `[RW]` *due_date*
+* `[RW]` *category_id*
+* `[RW]` *category* -- IssueCategory object
+* `[RW]` *status_id*
+* `[RW]` *status* -- IssueStatus object
+* `[RW]` *priority_id*
+* `[RW]` *priority* -- IssuePriority object
+* `[RW]` *fixed_version_id*
+* `[RW]` *fixed_version* -- Version object
+* `[RW]` *author_id*
+* `[RW]` *author* -- User object
+* `[RW]` *created_on*
+* `[R ]` *updated_on*
+* `[RW]` *start_date*
+* `[RW]` *done_ratio*
+* `[RW]` *estimated_hours*
+* `[R ]` *parent* -- Issue object
+* `[RW]` *parent_issue_id*
+* `[RW]` *is_private*
 
 To access the property, use its name. To manipulate the property, use its name preceded by "self." and followed by "=". For example:
 
   self.due_date = start_date.present? ? start_date+1.month : nil
 
 Note that direct attributes assigning may cause security problems, if your script changes properties that should not be changed by the current user.
-For mass-assign issue attributes with security check, you can use <code>safe_attributes=(attrs)</code> method:
+For mass-assign issue attributes with security check, you can use `safe_attributes=(attrs)` method:
 
   self.safe_attributes = {:status_id => 3, :subject => "..."}
 
-h2. How to know whether the issue property has been changed and what was its old value?
+## How to know whether the issue property has been changed and what was its old value?
 
 p(smalltip). You can do this only in the before_save script, because after the issue was saved, it does not contain any changed properties anymore.
 
@@ -64,16 +64,16 @@ Also you can use:
 
 (new issue is changed because Redmine initializes a priority and a status with default values)
 
-h2. How can I access and manipulate custom fields?
+## How can I access and manipulate custom fields?
 
 Here are some methods you can use for accessing and manipulating custom fields:
 * *custom_field_value(custom_field_id)* -- Returns a single custom value
 * *custom_field_values* -- Returns an array of CustomFieldValue objects. CustomFieldValue is a simple object that stores *custom_field* property and plain *value* property.
-* *custom_field_values=(values)* -- Sets the values of the object's custom fields, values is a hash like <code>{'1' => 'foo', '2' => 'bar', custom_field_id => value}</code>
+* *custom_field_values=(values)* -- Sets the values of the object's custom fields, values is a hash like `{'1' => 'foo', '2' => 'bar', custom_field_id => value}`
 * *custom_field_values_changed?* -- Returns true if any of the custom values has been changed
 * *custom_value_for(custom_field_id)* -- Returns a CustomValue object for the specified custom field
 
-h2. How to know whether the issue custom field has been changed and what was its old value?
+## How to know whether the issue custom field has been changed and what was its old value?
 
 p(smalltip). You can do this only in the before_save script.
 
@@ -83,7 +83,7 @@ You can call *custom_field_value(custom_field_id)* method to get a value that ha
     ...
   end
 
-h2. What else methods of the Issue object I can use?
+## What else methods of the Issue object I can use?
 
 Here are some methods you can use:
 * *visible?(usr=nil)* -- Returns true if usr or current user is allowed to view the issue
@@ -107,7 +107,7 @@ Here are some methods you can use:
 * *children* -- Returns all children
 * *duplicates* -- Returns an array of issues that duplicate this one
 
-h2. How can I experiment with the issue interactively?
+## How can I experiment with the issue interactively?
 
 You can use Rails Console. Go to the Redmine directory and run:
 
@@ -130,7 +130,7 @@ for Redmine < 2.0.0. It's ready to do some Ruby magic:
   priority_id: 4, fixed_version_id: nil, author_id: 0, lock_version: 0, created_on: nil, updated_on: nil, start_date: nil, 
   done_ratio: 0, estimated_hours: nil, parent_id: nil, root_id: nil, lft: nil, rgt: nil, is_private: false>
 
-h2. Why I get error "Workflow script executable after saving the issue contains error: Validation failed" when trying to save the workflow.
+## Why I get error "Workflow script executable after saving the issue contains error: Validation failed" when trying to save the workflow.
 
 The plugin creates a new issue (without parameters) and pass it to both scripts while validating. Thus it can validate a syntax of the code. 
 If your script depends on it, for example, you create a issue based on "self" issue, this issue *will be created on the validation and may not be saved due to failing saving some required fields*.
