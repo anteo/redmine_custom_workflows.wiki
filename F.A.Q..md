@@ -5,7 +5,7 @@ If you want to ask your question, please register and click 'Add a comment' belo
 
 You can directly access next issue properties:
 
-* `[RW]` **tracker_id**
+* `[RW]` *tracker_id*
 * `[RW]` *tracker* -- Tracker object
 * `[RW]` *project_id*
 * `[RW]` *project* -- Project object
@@ -35,16 +35,16 @@ You can directly access next issue properties:
 
 To access the property, use its name. To manipulate the property, use its name preceded by "self." and followed by "=". For example:
 
-  self.due_date = start_date.present? ? start_date+1.month : nil
+    self.due_date = start_date.present? ? start_date+1.month : nil
 
 Note that direct attributes assigning may cause security problems, if your script changes properties that should not be changed by the current user.
 For mass-assign issue attributes with security check, you can use `safe_attributes=(attrs)` method:
 
-  self.safe_attributes = {:status_id => 3, :subject => "..."}
+    self.safe_attributes = {:status_id => 3, :subject => "..."}
 
 ## How to know whether the issue property has been changed and what was its old value?
 
-p(smalltip). You can do this only in the before_save script, because after the issue was saved, it does not contain any changed properties anymore.
+> You can do this only in the before_save script, because after the issue was saved, it does not contain any changed properties anymore.
 
 Most of the properties listed above (except object properties) has following forms:
 
@@ -56,11 +56,11 @@ Also you can use:
 * *changed?* -- To know whether the issue has been changed
 * *changes* -- Returns array of all properties has been changed (containing the old and the new value)
 
-  >> i = Issue.new
-  >> i.changed?
-  => true
-  >> i.changes
-  => {"priority_id"=>[0, 4], "status_id"=>[0, 1]}
+    >> i = Issue.new
+    >> i.changed?
+    => true
+    >> i.changes
+    => {"priority_id"=>[0, 4], "status_id"=>[0, 1]}
 
 (new issue is changed because Redmine initializes a priority and a status with default values)
 
@@ -75,13 +75,13 @@ Here are some methods you can use for accessing and manipulating custom fields:
 
 ## How to know whether the issue custom field has been changed and what was its old value?
 
-p(smalltip). You can do this only in the before_save script.
+> You can do this only in the before_save script.
 
 You can call *custom_field_value(custom_field_id)* method to get a value that has not been yet saved. Against you can call *custom_value_for(custom_field_id).try(&:value)* to get an old custom field value. So compare both values to know whether custom field has been changed.
 
-  if custom_field_value(23) != custom_value_for(23).try(&:value)
-    ...
-  end
+    if custom_field_value(23) != custom_value_for(23).try(&:value)
+       ...
+    end
 
 ## What else methods of the Issue object I can use?
 
@@ -111,24 +111,24 @@ Here are some methods you can use:
 
 You can use Rails Console. Go to the Redmine directory and run:
 
-  ruby script\rails console production
+    ruby script\rails console production
 
 for Redmine >= 2.0.0, or:
 
-  ruby script\console production
+    ruby script\console production
 
 for Redmine < 2.0.0. It's ready to do some Ruby magic:
 
-  Loading production environment (Rails 2.3.14)
-  >> i = Issue.find(1)
-  => #<Issue id: 1, tracker_id: 1, project_id: 1, subject: "test", description: "", due_date: nil, category_id: nil, status_id: 3, assigned_to_id: nil, 
-  priority_id: 4, fixed_version_id: nil, author_id: 2, lock_version: 4, created_on: "2012-08-28 16:10:39", updated_on: "2012-09-08 18:32:56", 
-  start_date: nil, done_ratio: 0, estimated_hours: nil, parent_id: nil, root_id: 1, lft: 1, rgt: 4, is_private: false>
+    Loading production environment (Rails 2.3.14)
+    >> i = Issue.find(1)
+    => #<Issue id: 1, tracker_id: 1, project_id: 1, subject: "test", description: "", due_date: nil, category_id: nil, status_id: 3, assigned_to_id: nil, 
+    priority_id: 4, fixed_version_id: nil, author_id: 2, lock_version: 4, created_on: "2012-08-28 16:10:39", updated_on: "2012-09-08 18:32:56", 
+    start_date: nil, done_ratio: 0, estimated_hours: nil, parent_id: nil, root_id: 1, lft: 1, rgt: 4, is_private: false>
   
-  >> i = Issue.new
-  => #<Issue id: nil, tracker_id: 0, project_id: 0, subject: "", description: nil, due_date: nil, category_id: nil, status_id: 1, assigned_to_id: nil, 
-  priority_id: 4, fixed_version_id: nil, author_id: 0, lock_version: 0, created_on: nil, updated_on: nil, start_date: nil, 
-  done_ratio: 0, estimated_hours: nil, parent_id: nil, root_id: nil, lft: nil, rgt: nil, is_private: false>
+    >> i = Issue.new
+    => #<Issue id: nil, tracker_id: 0, project_id: 0, subject: "", description: nil, due_date: nil, category_id: nil, status_id: 1, assigned_to_id: nil, 
+    priority_id: 4, fixed_version_id: nil, author_id: 0, lock_version: 0, created_on: nil, updated_on: nil, start_date: nil, 
+    done_ratio: 0, estimated_hours: nil, parent_id: nil, root_id: nil, lft: nil, rgt: nil, is_private: false>
 
 ## Why I get error "Workflow script executable after saving the issue contains error: Validation failed" when trying to save the workflow.
 
@@ -137,11 +137,11 @@ If your script depends on it, for example, you create a issue based on "self" is
 
 Your script should contain some code checking whether it runs in a “validate” mode or it processing “real” issue. In most cases you can check whether issue is the new record (in the before_save script):
 
-  if self.new_record?
+    if self.new_record?
 
 But if you need to process real new issues, you should consider using:
 
-  if self.subject.present?
+    if self.subject.present?
 
 Agreed, this is not obvious and leads to some dirty hacks in the script’s code, maybe I will change it somehow in the future.
 
