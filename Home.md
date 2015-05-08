@@ -1,1 +1,1 @@
-Welcome to the redmine_custom_workflows wiki!
+Hello, this is home page of redmine_custom_workflows plugin
