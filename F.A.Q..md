@@ -56,11 +56,13 @@ Also you can use:
 * *changed?* -- To know whether the issue has been changed
 * *changes* -- Returns array of all properties has been changed (containing the old and the new value)
 
-    >> i = Issue.new
-    >> i.changed?
-    => true
-    >> i.changes
-    => {"priority_id"=>[0, 4], "status_id"=>[0, 1]}
+Example:
+
+     >> i = Issue.new
+     >> i.changed?
+     => true
+     >> i.changes
+     => {"priority_id"=>[0, 4], "status_id"=>[0, 1]}
 
 (new issue is changed because Redmine initializes a priority and a status with default values)
 
