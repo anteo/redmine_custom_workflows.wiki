@@ -10,4 +10,4 @@ This plug-in provides a great functionality for those who is familiar with the R
 
 * To do anything that conforms to your needs;Hello, this is home page of redmine_custom_workflows plugins;
 
-Read [F.A.Q](https://github.com/anteo/redmine_custom_workflows/wiki/F.A.Q.) for further investigation.
+Read [F.A.Q](https://github.com/anteo/redmine_custom_workflows/wiki/Frequenly-Asked-Questions) for further investigation.
