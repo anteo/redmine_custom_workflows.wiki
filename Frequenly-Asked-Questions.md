@@ -1,5 +1,4 @@
 I receive many questions about how to access and manipulate the issue data, so I created standalone page, when I will answer to these questions.
-If you want to ask your question, please register and click 'Add a comment' below on this page.
 
 ## How I can access and manipulate issue properties?
 
