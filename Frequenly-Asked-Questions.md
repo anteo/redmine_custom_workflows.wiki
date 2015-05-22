@@ -84,6 +84,21 @@ You can call *custom_field_value(custom_field_id)* method to get a value that ha
        ...
     end
 
+## How can I check whether current user has a role in project associated with workflow:
+
+    role_ids = User.current.membership(project).try(:role_ids) || []
+    if role_ids.include? 3
+        ...
+    end
+
+You can replace `User.current.membership(project)` with `User.current.membership(<project_id>)` where `<project_id>` is desired project's id instead of the current project.
+
+## How can I check whether current user is a member of a group?
+
+    if Group.find(3).users.include? User.current
+        ...
+    end
+
 ## What else methods of the Issue object I can use?
 
 Here are some methods you can use:
@@ -145,4 +160,3 @@ But if you need to process real new issues, you should consider using:
     if self.subject.present?
 
 Agreed, this is not obvious and leads to some dirty hacks in the script’s code, maybe I will change it somehow in the future.
-
