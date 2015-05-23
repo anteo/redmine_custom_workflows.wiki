@@ -4,7 +4,7 @@ Here is a basic workflow rule that should be the last enabled one.  It is used t
 
 ````ruby
 # = before_save = #
-raise WorkflowError, 'Errors found. For Project errors, update the Project Admin request with correct info.' unless errors.blank?
+raise WorkflowError, 'Errors found. Please contact the Admin for assistance as required.' unless errors.blank?
 ````
 
 
