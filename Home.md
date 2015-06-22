@@ -8,6 +8,6 @@ This plug-in provides a great functionality for those who is familiar with the R
 
 * To raise custom errors which will display to user, if he does something wrong;
 
-* To do anything that conforms to your needs;Hello, this is home page of redmine_custom_workflows plugins;
+* To do anything that conforms to your needs;
 
 Read [F.A.Q](https://github.com/anteo/redmine_custom_workflows/wiki/Frequenly-Asked-Questions) for further investigation.
