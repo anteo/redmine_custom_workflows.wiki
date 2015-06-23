@@ -11,7 +11,9 @@ raise WorkflowError, 'Errors found. Please contact the Admin for assistance as r
 
 ## Sending custom email (starting with 0.1.2)
 
-This will send standard test email (look into `app/views/mailer/test_email.html.erb`) to user#4. Note that you can create your own template, specify it with `:template_name` and pass any variables to it with `:template_params`. You can also pass `:text_body` and `:html_body` without need to create any files.
+This will send standard test email (look into `app/views/mailer/test_email.html.erb`) to `user#4`. Note that you can create your own template, specify it with `:template_name` and pass any variables to it with `:template_params`. 
+
+You can also pass `:text_body` and `:html_body` without need to create any files.
 
 ````ruby
 Mailer.custom_email(:user => User.find(4), :template_name => 'mailer/test_email', :template_params => {:url => "redmine.org"}).deliver
