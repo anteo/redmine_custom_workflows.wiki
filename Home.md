@@ -11,4 +11,5 @@ This plug-in provides a great functionality for those who is familiar with the R
 * To do anything that conforms to your needs;
 
 Read [F.A.Q](https://github.com/anteo/redmine_custom_workflows/wiki/Frequenly-Asked-Questions) for further investigation.
+
 Check also [Example workflows](https://github.com/anteo/redmine_custom_workflows/wiki/Example-Workflows).
