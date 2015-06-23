@@ -23,6 +23,24 @@ if subject.present?
 end
 ````
 
+## Creating subtask if the issue's status has changed.
+
+````ruby
+# = before_save = #
+@need_create = status_id_changed? && !new_record?
+# = after_save = #
+if @need_create
+  issue = Issue.create!(
+    :author => User.current,
+    :project => project,
+    :tracker => tracker,
+    :assigned_to => author,
+    :parent_issue_id => id,
+    :subject => "Subtask",
+    :description => "Description")
+end
+````
+
 # Methods
 
 ## IssueCustomValue
