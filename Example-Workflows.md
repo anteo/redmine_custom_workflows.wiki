@@ -50,21 +50,31 @@ if @need_create
 end
 ````
 
+## Prevent closing an issue if it has open descendants
+
+````ruby
+# = before_update = #
+if subject.present?
+	if closing? && descendants.find { |d| !d.closed? }
+		errors.add '', 'Cannot close an item with Open children.'
+	end
+end
+````
+
 # Methods
 
 ## IssueCustomValue
 
 ````ruby
-
 # returns icf.value if visible, else nil
-def visible_custom_value(icf)
-	visible_custom_field_values(User.current)\
+def visible_custom_value(icf, issue = self, user = User.current)
+	issue.visible_custom_field_values(user)\
 		.find { |cfv| cfv.custom_field == icf }
 end
 
 # returns icf.value if editable, else nil
-def editable_custom_value(icf)
-	editable_custom_field_values(User.current)
+def editable_custom_value(icf, issue = self, user = User.current)
+	issue.editable_custom_field_values(user)
 	.find { |cfv| cfv.custom_field == icf }
 end
 ````
