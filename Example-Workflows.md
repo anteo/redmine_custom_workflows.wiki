@@ -67,12 +67,12 @@ end
 
 ```ruby
 # only valid in before_save scripts
-def custom_field_value_was(cf)
+def custom_value_was(cf)
 	custom_value_for(cf.id).try(&:value)
 end
 
 # only valid in before_save scripts
-def custom_field_value_changed?(cf)
+def custom_value_changed?(cf)
 	custom_field_value(cf.id) != custom_value_for(cf.id).try(&:value)
 end
 ```
