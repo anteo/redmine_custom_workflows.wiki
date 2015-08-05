@@ -53,7 +53,7 @@ end
 ## Prevent closing an issue if it has open descendants
 
 ````ruby
-# = before_update = #
+# = before_save = #
 if subject.present?
 	if closing? && descendants.find { |d| !d.closed? }
 		errors.add '', 'Cannot close an item with Open children.'
