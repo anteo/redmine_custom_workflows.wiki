@@ -82,8 +82,8 @@ end
 ````ruby
 # returns icf.value if visible, else nil
 def visible_custom_value(icf, issue = self, user = User.current)
-	issue.visible_custom_field_values(user)\
-		.find { |cfv| cfv.custom_field == icf }
+	issue.visible_custom_field_values(user)
+	.find { |cfv| cfv.custom_field == icf }
 end
 
 # returns icf.value if editable, else nil
