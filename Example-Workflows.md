@@ -32,6 +32,37 @@ if subject.present?
 end
 ````
 
+## Watchers (including assignees!)
+
+````ruby
+# Add authors/assignees/updaters to Watchers
+#
+# Sets: Watcher
+
+# = before_save = #
+if subject.present?
+	self.add_watcher(User.current) unless watched_by?(User.current)
+end
+
+# assignee
+if self.assigned_to.nil? || !self.assigned_to.is_a?(User) || self.assigned_to.anonymous? || !self.assigned_to.active?
+  #do nothing
+else
+  self.add_watcher(self.assigned_to) unless self.watched_by?(self.assigned_to)
+end
+
+# = after_save = #
+# assignee - do this after save because assignee may
+# be assigned by Category or by assignee plugin
+if self.assigned_to.nil? || !self.assigned_to.is_a?(User) || self.assigned_to.anonymous? || !self.assigned_to.active?
+  #do nothing
+else
+  self.add_watcher(self.assigned_to) unless self.watched_by?(self.assigned_to)
+end
+
+````
+
+
 ## Creating subtask if the issue's status has changed.
 
 ````ruby
