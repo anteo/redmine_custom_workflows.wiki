@@ -11,7 +11,7 @@ raise WorkflowError, 'Errors found. Please contact the Admin for assistance as r
 
 ## Sending custom email
 
-This will allow you send a custom email to a user with a given subject and text.
+This will allow you send a custom email to the author with a given subject and text. For custom user should use User.find(#userid)
 
 ````ruby
 CustomWorkflowMailer.deliver_custom_email(issue.author, 'Subject', 'Body')
