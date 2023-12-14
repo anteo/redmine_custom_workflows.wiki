@@ -167,7 +167,7 @@ Starting with version 0.1.2 there is ability to send custom emails (plain text/h
 
 Just call:
 
-    `Mailer.custom_email(User.current, text_body: 'Hello!')`
+    `Mailer.deliver_custom_email(User.current, text_body: 'Hello!')`
 
 The mail being sent will use standard Redmine mail layout and headers.
 You can pass following parameters to `Mailer#custom_email`:
