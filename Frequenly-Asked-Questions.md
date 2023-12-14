@@ -174,7 +174,7 @@ You can pass following parameters to `Mailer#custom_email`:
 
 * `:text_body` - plain text part of mail
 * `:html_body` - HTML part of mail
-* `:template_name` - you can specify template file used for rendering mail. For example, specify `mailer/my_email` to make Redmine looking for files `mailer/my_email.html.erb` and `mailer/my_email.text.erb` in your Redmine's `app/views` installation folder. You can also pass variables to templates with:
+* `:template_name` - you can specify template file used for rendering mail. For example, specify `mailer/my_email` to make Redmine looking for files `mailer/test_email.html.erb` and `mailer/test_email.text.erb` in your Redmine's `app/views` installation folder. You can also pass variables to templates with:
 * `:template_params` - Hash of instance variables to pass into template
 
 You can pass also any other parameters, they will be used as mail headers.
