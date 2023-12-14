@@ -167,15 +167,14 @@ Starting with version 0.1.2 there is ability to send custom emails (plain text/h
 
 Just call:
 
-    Mailer.custom_email(:to => 'user@example.net', :text_body => 'Hi!').deliver
+    `Mailer.custom_email(User.current, text_body: 'Hello!')`
 
 The mail being sent will use standard Redmine mail layout and headers.
-You can pass following params to `Mailer#custom_email`:
+You can pass following parameters to `Mailer#custom_email`:
 
-* `:user` - you can pass User object directly instead of email address (`:to`)
 * `:text_body` - plain text part of mail
 * `:html_body` - HTML part of mail
 * `:template_name` - you can specify template file used for rendering mail. For example, specify `mailer/my_email` to make Redmine looking for files `mailer/my_email.html.erb` and `mailer/my_email.text.erb` in your Redmine's `app/views` installation folder. You can also pass variables to templates with:
 * `:template_params` - Hash of instance variables to pass into template
 
-You can pass also any other params, they will be used as mail headers.
+You can pass also any other parameters, they will be used as mail headers.
